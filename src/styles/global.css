@@ -1,0 +1,33 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=Share+Tech+Mono&display=swap');
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  :root {
+    --color-kprimary: #808080;
+    --color-kblue: #a3c0ff;
+    --color-kgreen: #a3ffc0;
+    --color-klavender: #c0a3ff;
+    --color-kbackground: #e2e5dd;
+  }
+
+  .dark {
+    --color-kprimary: #a2c8c8;
+    --color-kblue: #00feff;
+    --color-kgreen: #33ff05;
+    --color-klavender: #dc07ff;
+    --color-kbackground: #001a34;
+  }
+}
+
+@theme {
+  --color-kprimary: var(--color-kprimary);
+  --color-kblue: var(--color-kblue);
+  --color-kgreen: var(--color-kgreen);
+  --color-klavender: var(--color-klavender);
+  --color-kbackground: var(--color-kbackground);
+
+  --font-display: "Major Mono Display", monospace;
+  --font-mono: "Share Tech Mono", monospace;
+}

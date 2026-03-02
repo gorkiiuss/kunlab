@@ -1,0 +1,25 @@
+---
+import ThemedImage from '../core/ThemedImage.astro';
+import AnimatedLogo from '../core/AnimatedLogo.astro';
+
+import piktoArgi from '../../assets/piktograma.argi.svg';
+import piktoIlun from '../../assets/piktograma.ilun.svg';
+---
+
+<div class="flex-1 w-full flex flex-col items-center lg:items-start relative z-20">
+  <div id="hero-dock" class="w-[85%] sm:w-[70%] lg:w-[100%] max-w-[800px] mb-6 lg:mb-10 text-center lg:text-left flex items-start justify-center lg:justify-start min-h-[100px] sm:min-h-[150px]">
+    <div id="logo-flyer" class="w-full origin-top-left will-change-transform">
+      <AnimatedLogo id="hero-animated-logo" class="w-full h-auto" />
+    </div>
+  </div>
+
+  <div id="hero-text-wrapper" class="flex flex-col lg:flex-row items-center lg:items-end gap-6 sm:gap-8 w-full will-change-transform">
+    <div class="flex flex-col items-center lg:items-start text-center lg:text-left text-kprimary font-mono tracking-wide">
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl leading-tight">Gogoeta putzua</h1>
+      <p class="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl mt-2 sm:mt-3">gorkius · 2026tik</p>
+    </div>
+    <div class="w-32 sm:w-40 lg:w-28 xl:w-36 flex-shrink-0 mt-4 lg:mt-0 lg:pb-2">
+      <ThemedImage argi={piktoArgi} ilun={piktoIlun} alt="Kunlab Pictograma" class="w-full h-auto mx-auto lg:mx-0" />
+    </div>
+  </div>
+</div>

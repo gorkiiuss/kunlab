@@ -1,0 +1,34 @@
+---
+---
+
+<div id="mobile-overlay" class="fixed inset-0 bg-kprimary/20 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 z-[90]"></div>
+    
+<aside id="mobile-sidebar" class="fixed top-0 right-0 h-full w-72 sm:w-80 bg-kbackground border-l-2 border-kprimary/20 shadow-2xl transform translate-x-full transition-transform duration-300 z-[100] flex flex-col">
+  <div class="p-6 flex justify-end">
+    <button id="menu-close" class="text-kprimary hover:text-kgreen text-2xl font-bold cursor-pointer transition-colors p-2">✕</button>
+  </div>
+  <nav class="flex-grow px-8 py-4">
+    <ul class="flex flex-col gap-8 text-base font-bold uppercase tracking-widest text-kprimary">
+      <li><a href="#" class="hover:text-kgreen transition-colors duration-300">Gaiak ▾</a></li>
+      <li><a href="#" class="hover:text-klavender transition-colors duration-300">Orriari buruz</a></li>
+      <li><a href="#" class="hover:text-kblue transition-colors duration-300">Garapen tresnak</a></li>
+    </ul>
+  </nav>
+</aside>
+
+<script>
+  const toggleBtn = document.getElementById('menu-toggle');
+  const closeBtn = document.getElementById('menu-close');
+  const sidebar = document.getElementById('mobile-sidebar');
+  const overlay = document.getElementById('mobile-overlay');
+
+  function toggleMenu() {
+    sidebar?.classList.toggle('translate-x-full');
+    overlay?.classList.toggle('opacity-0');
+    overlay?.classList.toggle('pointer-events-none');
+  }
+
+  toggleBtn?.addEventListener('click', toggleMenu);
+  closeBtn?.addEventListener('click', toggleMenu);
+  overlay?.addEventListener('click', toggleMenu);
+</script>

@@ -1,0 +1,12 @@
+---
+---
+
+<button id="debug-theme-toggle" class="fixed bottom-6 left-6 bg-kprimary text-kbackground px-4 py-3 rounded-full shadow-lg font-bold text-sm hover:scale-105 transition-transform z-50">
+  🌓 Theme
+</button>
+
+<script>
+  document.getElementById('debug-theme-toggle')?.addEventListener('click', () => {
+    document.documentElement.classList.toggle('dark');
+  });
+</script>

@@ -1,0 +1,29 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+
+import Header from '../features/navigation/Header.astro';
+import MobileSidebar from '../features/navigation/MobileSidebar.astro';
+import ThemeToggle from '../features/theme/ThemeToggle.astro';
+---
+
+<!DOCTYPE html>
+<html lang="es" class="w-full">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Kunlab</title>
+  </head>
+  <body class="bg-kbackground text-kprimary font-mono antialiased min-h-screen flex flex-col transition-colors duration-300 w-full m-0 p-0 relative">
+    
+    <Header />
+
+    <main class="flex-grow flex flex-col w-full relative overflow-x-hidden">
+      <slot /> 
+    </main>
+
+    <MobileSidebar />
+
+    <ThemeToggle />
+  </body>
+</html>

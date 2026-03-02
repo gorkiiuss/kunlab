@@ -1,17 +1,50 @@
 ---
-
+import Layout from '../layouts/Layout.astro';
+import Hero from '../features/hero/Hero.astro';
+import CardDeck from '../features/cards/CardDeck.astro';
+import { categories } from '../data/categories';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout>
+  <section class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-12 min-h-[calc(100vh-8rem)] flex flex-col lg:flex-row items-center lg:justify-between gap-16 lg:gap-12 xl:gap-24 pt-8 lg:pt-0 relative z-10">
+    
+    <Hero />
+    <CardDeck categories={categories} />
+
+  </section>
+
+  <section class="w-full max-w-7xl mx-auto px-6 py-32 mt-20 relative z-10 flex flex-col gap-32 sm:gap-40 lg:gap-48">
+    {categories.map((cat, index) => (
+      <div id={`section-${cat.id}`} class={`relative min-h-[500px] w-full rounded-3xl border-2 border-dashed border-kprimary/20 flex flex-col items-center justify-center p-8 overflow-hidden group`}>
+        
+        <div class={`absolute inset-0 opacity-5 ${cat.colorClass} mix-blend-multiply dark:mix-blend-screen transition-opacity group-hover:opacity-10`} />
+        
+        <span class="absolute top-8 left-8 text-kprimary/30 font-display text-8xl font-black">
+          {String(index + 1).padStart(2, '0')}
+        </span>
+
+        <div id={`dropzone-${cat.id}`} class="w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] xl:w-[500px] xl:h-[500px] relative z-10 mt-8 opacity-20 border-2 border-dashed border-kprimary/50 text-kprimary/50 rounded-[2.5rem] flex items-center justify-center font-mono">
+          [ Dropzone {cat.title} ]
+        </div>
+
+      </div>
+    ))}
+
+  </section>
+
+  <button id="back-to-top" class="fixed bottom-8 right-8 z-[100] bg-kprimary text-kbackground rounded-full p-4 shadow-xl opacity-0 translate-y-10 transition-all duration-500 pointer-events-none hover:scale-110 flex items-center justify-center group" aria-label="Volver arriba">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="group-hover:-translate-y-1 transition-transform duration-300">
+      <path d="M12 19V5M5 12l7-7 7 7"/>
+    </svg>
+  </button>
+
+<script>
+  import { ScrollSyncController } from '../features/animations/controllers/ScrollSyncController';
+  
+  // Extraemos los IDs que usamos de categories.ts (opinions, programming, etc)
+  const categoryIds = ['opinions', 'programming', 'music', 'hardware', 'misc'];
+  
+  const scrollController = new ScrollSyncController(categoryIds);
+  scrollController.init();
+</script>
+</Layout>

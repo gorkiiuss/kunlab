@@ -1,0 +1,14 @@
+---
+
+interface Props {
+  argi: ImageMetadata;
+  ilun: ImageMetadata;
+  alt: string;
+  class?: string;
+}
+
+const { argi, ilun, alt, class: className = "" } = Astro.props;
+---
+
+<img src={argi.src} alt={alt} class={`dark:hidden ${className}`} />
+<img src={ilun.src} alt={alt} class={`hidden dark:block ${className}`} />

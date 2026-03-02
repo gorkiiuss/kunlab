@@ -1,0 +1,71 @@
+---
+import type { Category } from '../../core/models/Category';
+
+export interface Props {
+  categories: Category[];
+}
+
+const { categories } = Astro.props;
+---
+
+<div class="flex-shrink-0 w-full lg:w-auto flex justify-center items-end lg:items-center relative z-10 mt-auto lg:mt-0 pt-4 lg:pt-0 transform sm:translate-y-4 lg:translate-y-0">
+  <div class="relative w-[90vw] h-[90vw] max-w-[340px] max-h-[340px] sm:max-w-none sm:max-h-none sm:w-[420px] sm:h-[420px] lg:w-[400px] lg:h-[400px] xl:w-[550px] xl:h-[550px] group">
+    
+    <div id="desktop-deck-triggers" class="absolute inset-0 z-40 flex">
+      <div id="deck-prev" class="w-1/4 h-full cursor-pointer"></div>
+      <div id="deck-center" class="w-2/4 h-full cursor-pointer z-50 rounded-[2.5rem] xl:rounded-[3rem]"></div>
+      <div id="deck-next" class="w-1/4 h-full cursor-pointer"></div>
+    </div>
+
+    <div id="desktop-prev-indicator" class="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 z-50 hidden sm:block opacity-0 group-hover:opacity-40 transition-all duration-700 pointer-events-none">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="text-kprimary stroke-[1px]">
+        <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <div id="desktop-next-indicator" class="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 z-50 hidden sm:block opacity-0 group-hover:opacity-40 transition-all duration-700 pointer-events-none">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="text-kprimary stroke-[1px]">
+        <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <button id="mobile-prev" class="absolute left-0 sm:hidden z-[60] top-1/2 -translate-y-1/2 p-2 text-kprimary opacity-80 active:scale-95 transition-all duration-300" aria-label="Anterior">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="stroke-[1px]">
+        <path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <button id="mobile-next" class="absolute right-0 sm:hidden z-[60] top-1/2 -translate-y-1/2 p-2 text-kprimary opacity-80 active:scale-95 transition-all duration-300" aria-label="Siguiente">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" class="stroke-[1px]">
+        <path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    {categories.map((cat, index) => (
+      <div 
+        id={`card-original-${cat.id}`}
+        class={`postit-card shadow-lg absolute inset-0 ${cat.colorClass} rounded-[2.5rem] xl:rounded-[3rem] transition-all duration-500 ease-out flex items-center border-2 border-kprimary/10 p-6 sm:p-10 xl:p-12 text-kprimary font-mono text-xs sm:text-base lg:text-lg xl:text-xl leading-relaxed overflow-hidden`}
+        data-index={index}
+      >
+        <div class="card-summary w-full h-full transition-opacity duration-500 flex flex-col justify-center overflow-hidden">
+          <h3 class="font-bold text-lg sm:text-xl lg:text-2xl mb-2 sm:mb-4 opacity-80 uppercase tracking-widest line-clamp-2">{cat.title}</h3>
+          <p class="line-clamp-4 sm:line-clamp-6 text-xs sm:text-sm lg:text-base">{cat.summary}</p>
+        </div>
+
+        <div class="card-expanded absolute inset-0 opacity-0 transition-opacity duration-500 flex flex-col p-6 sm:p-10 xl:p-12 pointer-events-none overflow-y-auto w-full h-full" style="opacity: 0;">
+           <h3 class="font-bold text-3xl sm:text-4xl mb-6 opacity-90 uppercase tracking-widest border-b-2 border-current pb-2">{cat.title}</h3>
+           <div class="prose prose-sm sm:prose-base xl:prose-lg text-current xl:leading-relaxed">
+             <p>{cat.content}</p>
+           </div>
+        </div>
+      </div>
+    ))}
+
+  </div>
+</div>
+
+<script>
+  import { DeckController } from './controllers/DeckController';
+  
+  const deckController = new DeckController();
+  deckController.init();
+</script>
