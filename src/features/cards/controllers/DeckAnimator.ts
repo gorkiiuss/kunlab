@@ -60,7 +60,6 @@ export class DeckAnimator {
         backCard.style.setProperty('--tw-translate-y', '-80px');
         backCard.style.setProperty('--tw-rotate', '-35deg');
 
-        // Forzar reflow para aplicar clases sin transición
         void backCard.offsetWidth;
         backCard.style.transition = 'all 0.5s cubic-bezier(0, 0, 0.2, 1)';
 

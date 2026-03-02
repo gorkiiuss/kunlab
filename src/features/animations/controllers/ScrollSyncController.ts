@@ -6,7 +6,6 @@ import { ScrollGhostCardsController } from './ScrollGhostCardsController';
 export class ScrollSyncController {
     private cleanupFn: (() => void) | null = null;
 
-    // Sub-Controllers
     private heroController: ScrollHeroController;
     private logoController: ScrollLogoController;
     private ghostCardsController: ScrollGhostCardsController;
@@ -22,7 +21,6 @@ export class ScrollSyncController {
         this.logoController.init();
         this.ghostCardsController.init();
 
-        // Suscribirse al store de scroll global
         this.cleanupFn = scrollY.subscribe((currentScrollY) => {
             this.handleScroll(currentScrollY);
         });

@@ -3,7 +3,6 @@ export class ScrollLogoController {
     private heroDock: HTMLElement | null = null;
     private headerDock: HTMLElement | null = null;
 
-    // Letras del flyer
     private letterU: HTMLElement | null = null;
     private letterN: HTMLElement | null = null;
     private letterA: HTMLElement | null = null;
